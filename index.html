@@ -147,7 +147,7 @@
     typing = setInterval(() => {
       i += 1; txt.textContent = text.slice(0, i); txt.appendChild(caret);
       if (i >= text.length) { clearInterval(typing); setTimeout(() => caret.remove(), 1600); }
-    }, 34);
+    }, 75); // velocidade das letras (ms por letra): maior = mais devagar
   }
   function fechar() {
     clearInterval(typing); clearTimeout(idle);
@@ -159,7 +159,7 @@
     stage.classList.remove("reveal"); void stage.offsetWidth; stage.classList.add("reveal");
     txt.textContent = ""; scroll.classList.add("open");
     setTimeout(() => type(prophecies[next]), 700); // começa a escrever depois que o pergaminho abre
-    clearTimeout(idle); idle = setTimeout(fechar, 30000); // fecha sozinho depois de 30s
+    clearTimeout(idle); idle = setTimeout(fechar, 40000); // fecha sozinho depois de 40s
   }
   cta.addEventListener("click", consult);
   document.getElementById("ball").addEventListener("click", () => scroll.classList.contains("open") ? null : consult());
