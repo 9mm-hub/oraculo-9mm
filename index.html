@@ -146,7 +146,7 @@
     let i = 0; txt.appendChild(caret);
     typing = setInterval(() => {
       i += 1; txt.textContent = text.slice(0, i); txt.appendChild(caret);
-      if (i >= text.length) { clearInterval(typing); setTimeout(() => caret.remove(), 1600); }
+      if (i >= text.length) { clearInterval(typing); setTimeout(() => caret.remove(), 1600); clearTimeout(idle); idle = setTimeout(fechar, 30000); } // frase completa fica 30s na tela
     }, 75); // velocidade das letras (ms por letra): maior = mais devagar
   }
   function fechar() {
@@ -159,7 +159,7 @@
     stage.classList.remove("reveal"); void stage.offsetWidth; stage.classList.add("reveal");
     txt.textContent = ""; scroll.classList.add("open");
     setTimeout(() => type(prophecies[next]), 700); // começa a escrever depois que o pergaminho abre
-    clearTimeout(idle); idle = setTimeout(fechar, 40000); // fecha sozinho depois de 40s
+    clearTimeout(idle);
   }
   cta.addEventListener("click", consult);
   document.getElementById("ball").addEventListener("click", () => scroll.classList.contains("open") ? null : consult());
